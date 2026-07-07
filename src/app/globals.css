@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/*
+ * Fundo transparente por padrão em toda a aplicação. As páginas de saída
+ * (/saida/**) dependem disso para funcionar como Fonte de Navegador no
+ * OBS sem precisar de chroma key. As seções com interface normal
+ * (painel e login) aplicam sua própria cor de fundo sólida num elemento
+ * "wrapper", em vez de mudar isso aqui.
+ */
+html,
+body {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Animações das páginas de saída. CSS simples (transform/opacity +
+ * @keyframes), suportado por qualquer versão razoavelmente recente do
+ * Chromium Embedded Framework usado pelo OBS — nada experimental aqui.
+ */
+
+@keyframes legenda-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.legenda-entrar {
+  animation: legenda-entrar 320ms ease-out;
+}
+
+@keyframes bug-pulso {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.bug-pulso {
+  animation: bug-pulso 1.4s ease-in-out infinite;
+}
+
+@keyframes ticker-rolagem {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-rolagem {
+  animation-name: ticker-rolagem;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
